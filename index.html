@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Важный вопрос</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .box {
+            background-color: #1e1e24;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 420px;
+            width: 85%;
+            z-index: 1;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        #yes-btn {
+            background-color: #00c853;
+            color: white;
+        }
+        #yes-btn:hover {
+            background-color: #00e676;
+            transform: scale(1.05);
+        }
+        #no-btn {
+            background-color: #ff1744;
+            color: white;
+            position: relative;
+        }
+        #result {
+            display: none;
+            font-size: 1.4em;
+            color: #00e676;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box" id="question-box">
+        <h1 id="title">Ты скинешь мне 500 рублей прямо сейчас? 💸</h1>
+        <div class="buttons">
+            <button id="yes-btn" onclick="accept()">Да</button>
+            <button id="no-btn" onmouseover="runAway()" ontouchstart="runAway()">Нет</button>
+        </div>
+    </div>
+
+    <div class="box" id="result">
+        <h1>Отличный выбор! 😎</h1>
+        <p>Скриншот твоего согласия уже сделан.<br>Жду перевод, брат!</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+
+        function runAway() {
+            // Переводим кнопку в свободное плавание по экрану
+            noBtn.style.position = 'fixed';
+            
+            // Вычисляем случайные координаты в пределах экрана
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function accept() {
+            document.getElementById('question-box').style.display = 'none';
+            noBtn.style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
